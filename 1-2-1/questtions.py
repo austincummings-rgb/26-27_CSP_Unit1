@@ -2,7 +2,6 @@
 #-----import statements-----
 import turtle as trtl
 import random as rand
-import leaderboard as lb
 
 
 #-----game configuration----
@@ -27,6 +26,7 @@ spot.fillcolor(spot_color)
 score_writer = trtl.Turtle()
 score_writer.penup()
 score_writer.goto(200,200)
+score_writer.pendown()
 
 
 #-----game functions--------
