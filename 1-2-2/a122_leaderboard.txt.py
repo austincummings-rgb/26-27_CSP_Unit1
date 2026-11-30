@@ -1,4 +1,5 @@
-animals_list = ["wolf", "cat", "mouse", "bird", "monkey"]
-
-animal = animals_list[0]
-print(animal)
+    Emmett,25
+    Mustafa,24
+    JamesD,23
+    Brielle,22
+    Kiedes,0
