@@ -11,12 +11,17 @@ num_walls = 25
 wall_length = 15
 increment = 15
 
+# Functions
 def draw_door():
     maze_drawer.penup()
     maze_drawer.forward(increment * 2)
     maze_drawer.pendown()
 
-
+def draw_barrier():
+    maze_drawer.left(90)
+    maze_drawer.forward(increment * 2)
+    maze_drawer.backward(increment * 2)
+    maze_drawer.right(90)
 
 for steps in range(num_walls):
     # increment wall-length
@@ -24,25 +29,41 @@ for steps in range(num_walls):
 
     if steps > 4:
         # Randomize start of the door
-        door_start = rand.randint(0,wall_length - (increment * 2))
+        door_start = rand.randint(increment*2,wall_length - (increment * 2))
+        barrier_start = rand.randint(increment*2, wall_length)
+
+        # Keep regenerating until they are not equal
+        # "abs" means abolute value
+        while(abs(door_start - barrier_start) < increment*2):
+            door_start = rand.randint(increment*2, wall_length - (increment * 2))
+            barrier_start = rand.randint(increment*2, wall_length)
+
+        # If the door is first
+        if door_start < barrier_start:
+            # draw to the start of door
+            maze_drawer.forward(door_start)
+
+            # Draw the door
+            draw_door()
+
+            # 40 Past the door
+            maze_drawer.forward(barrier_start - door_start) - (increment * 2)
+
+            # Draw the Barrier
+            draw_barrier()
+
+            # Draw the rest of the wall
+            maze_drawer.forward(wall_length - door_start - (increment*2) - barrier_start)
+        # Barrier comes first
+        elif door_start > barrier_start:
+            maze_drawer.forward(barrier_start)
+            draw_barrier()
+            maze_drawer.forward(door_start)
+            draw_barrier()
 
 
-        # draw to the start of door
-        maze_drawer.forward(door_start)
 
-        #draw barrier
-        maze_drawer.left(90)
-        maze_drawer.forward(increment*2)
-        maze_drawer.backward(increment*2)
-        maze_drawer.right(90)
 
-        # Draw the door
-        maze_drawer.penup()
-        maze_drawer.forward(increment * 2)
-        maze_drawer.pendown()
-
-        # Draw the rest of the wall
-        maze_drawer.forward(wall_length - door_start - (increment*2))
     else:
         maze_drawer.forward(wall_length)
 
@@ -53,3 +74,5 @@ maze_drawer.hideturtle()
 
 wn = trtl.Screen()
 wn.mainloop()
+
+
